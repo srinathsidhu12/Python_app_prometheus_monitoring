@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: myapp-servicemonitor
+  namespace: monitoring
+  labels:
+    release: monitoring    # important — must match your Prometheus release name
+spec:
+  selector:
+    matchLabels:
+      app: myapp           # label of your app’s Service
+  namespaceSelector:
+    matchNames:
+      - default            # or whatever namespace your app is in
+  endpoints:
+  - path: /metrics
+    port: http             # must match your app Service's port name
+    interval: 15s
+

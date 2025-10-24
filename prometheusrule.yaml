@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: myapp-alert-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+  - name: myapp-alerts
+    rules:
+    - alert: HighRequestRate
+      expr: rate(myapp_request_count_total[1m]) > 2
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High Request Rate"
+        description: "Request rate is above 2 req/s for more than 1 minute"
+

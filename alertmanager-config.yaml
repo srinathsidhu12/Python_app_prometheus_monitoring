@@ -1,0 +1,16 @@
+global:
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'srinathsidhu12@gmail.com'
+  smtp_auth_username: 'srinathsidhu12@gmail.com'
+  smtp_auth_password: 'jiwclzxkntwporbm'  # Use Gmail App Password
+  smtp_require_tls: true
+
+route:
+  receiver: email-alert
+
+receivers:
+  - name: email-alert
+    email_configs:
+    - to: 'srinathsidhu12@gmail.com'
+      send_resolved: true
+
